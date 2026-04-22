@@ -1,140 +1,191 @@
-# 墨析图文识别工具 - 内网信创版
+# 墨析图文识别工具 - 内网信创版 
 
-基于Flask的轻量级图文识别系统，支持国产操作系统（麒麟、统信UOS等）
+## 项目概述
+
+墨析图文识别工具是一款专为国产信创系统设计的图文识别系统，支持纯内网部署，提供高效、准确的PDF和图片文本识别功能。该工具采用多种文本提取和OCR技术，确保在各种场景下都能获得最佳的识别效果。使用Trae CN生成。
 
 ## 功能特性
 
-- 支持上传PDF文件进行内容识别
-- 支持上传图片文件（PNG、JPG等）进行OCR识别
-- 自动识别PDF中的文本内容
-- 支持扫描版PDF的OCR识别
-- **双视图对比**：源文件与识别结果左右对照查看
-- 支持PDF翻页浏览
-- 支持图片缩放功能
-- 支持识别结果导出下载
-- 内网离线使用，无需互联网连接
-- 适配国产信创系统
+### 核心功能
+- **多格式支持**：支持PDF、PNG、JPG、JPEG、BMP、GIF、TIFF等多种文件格式
+- **智能识别**：集成多种文本提取引擎（PyMuPDF、pdfplumber、pypdf）和OCR引擎（Tesseract、RapidOCR）
+- **批量处理**：支持同时上传和处理多个文件
+- **结果导出**：将识别结果导出为DOCX格式，保留原始排版
+- **源文件对比**：提供源文件与识别结果的实时对比视图
+- **响应式设计**：适配不同设备屏幕尺寸
 
-## 系统要求
+### 技术特点
+- **信创适配**：专为国产操作系统优化
+- **纯内网部署**：无需联网，确保数据安全
+- **多重识别引擎**：自动选择最佳识别方法，提高识别准确率
+- **智能错误处理**：当标准文本提取失败时，自动切换到OCR模式
+- **本地存储**：使用浏览器本地存储保存文件列表，支持页面刷新后继续处理
 
-- Python 3.8+
-- 支持的操作系统：Windows、Linux（麒麟、统信UOS等）
+## 技术栈
 
-## 快速部署
+### 后端
+- **Python 3.8+**：主要开发语言
+- **Flask**：Web框架
+- **PyMuPDF (fitz)**：PDF处理库
+- **pdfplumber**：PDF文本提取库
+- **pypdf**：PDF处理库
+- **pytesseract**：OCR识别库
+- **Pillow**：图像处理库
+- **RapidOCR**：轻量级OCR引擎
+- **python-docx**：DOCX文件生成
 
-### 在线部署
+### 前端
+- **HTML5**：页面结构
+- **CSS3**：样式设计
+- **JavaScript (ES6+)**：交互逻辑
+- **SVG**：图标和图形
 
-#### Windows
+## 项目结构
 
-1. 双击运行 `setup_venv.bat`
-2. 等待自动创建虚拟环境并安装依赖
-3. 服务启动后访问 http://localhost:9993
+```
+PDFweboffline/
+├── app.py                # 主应用文件
+├── requirements.txt      # 依赖项列表
+├── uploads/              # 上传文件临时存储
+├── output/               # 结果文件存储
+├── templates/            # 前端模板
+│   └── index.html        # 主页面
+├── static/               # 静态资源
+│   ├── css/              # 样式文件
+│   │   └── style.css     # 主样式表
+│   └── js/               # JavaScript文件
+│       └── main.js       # 主交互逻辑
+├── setup.sh              # 安装脚本（Linux）
+├── setup.bat             # 安装脚本（Windows）
+├── setup_venv.sh         # 虚拟环境设置脚本（Linux）
+├── setup_venv.bat        # 虚拟环境设置脚本（Windows）
+├── run.sh                # 启动脚本（Linux）
+├── run.bat               # 启动脚本（Windows）
+└── DEPLOY.md             # 部署说明
+```
 
-或手动启动：
+## 安装与部署
+
+### 系统要求
+- **操作系统**：支持Windows、Linux（包括国产操作系统）
+- **Python**：3.8或更高版本
+- **内存**：至少2GB
+- **存储空间**：至少100MB
+
+### 安装步骤
+
+#### 1. 克隆项目
+```bash
+git clone <项目地址>
+cd PDFweboffline
+```
+
+#### 2. 安装依赖
+
+**Linux系统**：
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+**Windows系统**：
+```bash
+setup.bat
+```
+
+#### 3. 启动服务
+
+**Linux系统**：
+```bash
+chmod +x run.sh
+./run.sh
+```
+
+**Windows系统**：
 ```bash
 run.bat
 ```
 
-#### Linux
+服务将在 http://localhost:9993 启动
 
-1. 添加执行权限并运行设置脚本：
-```bash
-chmod +x setup_venv.sh run.sh
-./setup_venv.sh
-```
+## 使用指南
 
-2. 服务启动后访问 http://localhost:9993
+### 基本使用
+1. 打开浏览器，访问 http://localhost:9993
+2. 点击或拖拽文件到上传区域
+3. 系统会自动开始处理文件
+4. 处理完成后，可查看识别结果或下载DOCX文件
 
-或手动启动：
-```bash
-./run.sh
-```
+### 功能说明
 
-### 离线部署
+#### 文件上传
+- 支持通过点击或拖拽方式上传文件
+- 支持同时上传多个文件
+- 最大文件大小限制为100MB
+- 支持的文件格式：PDF、PNG、JPG、JPEG、BMP、GIF、TIFF
 
-项目已内置所有依赖包，可在无网络环境下一键部署：
+#### 识别过程
+1. 系统首先尝试使用标准文本提取方法（PyMuPDF、pdfplumber、pypdf）
+2. 如果标准方法失败或提取到的文本为空，自动切换到OCR模式
+3. OCR模式会将PDF页面转换为图片，然后使用Tesseract或RapidOCR进行识别
+4. 处理完成后，生成DOCX格式的结果文件
 
-1. 确保 `dependencies` 目录存在且包含所有依赖包
-2. 直接运行启动脚本：
-   - Windows: `run.bat`
-   - Linux: `./run.sh`
+#### 结果查看
+- **源文件对比**：左侧显示源文件预览，右侧显示识别结果，可翻页和缩放
+- **内容预览**：显示所有页面的完整识别结果
 
-启动脚本会自动检查依赖并从本地 `dependencies` 目录安装，无需网络连接。
-
-## 目录结构
-
-```
-PDFweboffline/
-├── app.py              # 主应用
-├── requirements.txt    # Python依赖
-├── README.md           # 说明文档
-├── DEPLOY.md           # 部署详细说明
-├── setup_venv.bat      # Windows环境设置脚本
-├── run.bat             # Windows启动脚本
-├── setup_venv.sh       # Linux环境设置脚本
-├── run.sh              # Linux启动脚本
-├── templates/          # HTML模板
-│   └── index.html      # 主界面
-├── static/             # 静态资源
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
-├── uploads/            # 上传文件目录（自动创建）
-└── output/             # 识别结果目录（自动创建）
-```
+#### 结果下载
+- 点击"下载结果"按钮，将识别结果保存为DOCX文件
 
 ## 配置说明
 
-| 配置项 | 默认值 | 说明 |
-|--------|--------|------|
-| 端口 | 9993 | 服务监听端口 |
-| 最大文件大小 | 100MB | 上传文件大小限制 |
-| 支持格式 | PDF、图片 | 可识别的文件格式 |
+### 核心配置
+- **上传目录**：`uploads/` - 临时存储上传的文件
+- **输出目录**：`output/` - 存储生成的结果文件
+- **最大文件大小**：100MB
+- **服务端口**：9993
 
-### 修改端口
-
-编辑 `app.py`，修改最后一行：
-```python
-app.run(host='0.0.0.0', port=9993)  # 改为你需要的端口
-```
-
-## OCR支持
-
-如需支持扫描版PDF的OCR识别，需要安装Tesseract OCR：
-
-### Linux (包括信创系统)
-
-```bash
-# Debian/Ubuntu/麒麟/统信UOS
-sudo apt-get install tesseract-ocr
-sudo apt-get install tesseract-ocr-chi-sim  # 中文语言包
-```
-
-### Windows
-
-从 https://github.com/UB-Mannheim/tesseract/wiki 下载安装
-
-安装后确保 Tesseract 可执行文件路径正确（默认已在代码中配置）
-
-## 技术栈
-
-- 后端：Flask (Python)
-- 前端：原生HTML/CSS/JavaScript
-- PDF处理：PyMuPDF、pypdf、pdfplumber
-- OCR：pytesseract + Tesseract
+### OCR配置
+- **Tesseract OCR**：默认路径为 `C:\Program Files\Tesseract-OCR\tesseract.exe`（Windows）
+- **RapidOCR**：自动检测并使用
 
 ## 常见问题
 
-### Q: 提示"网络错误，请检查服务是否运行"
-A: 确保已启动 `python app.py`，服务正在运行
+### 1. 上传文件后无反应
+- 检查文件大小是否超过100MB
+- 检查文件格式是否支持
+- 检查浏览器控制台是否有错误信息
 
-### Q: OCR识别功能不可用
-A: 检查是否已安装 Tesseract OCR
+### 2. 识别结果不准确
+- 对于扫描版PDF，系统会自动使用OCR
+- 对于复杂格式的PDF，可能需要多次尝试
+- 确保OCR引擎已正确安装
 
-### Q: 多项目部署冲突
-A: 使用虚拟环境（setup_venv脚本已处理）或修改端口号
+### 3. 服务无法启动
+- 检查Python是否正确安装
+- 检查依赖项是否已安装
+- 检查端口9993是否被占用
 
-## 许可证
+## 性能优化
 
-MIT License
+- **处理大文件**：对于大型PDF文件，处理时间可能较长，请耐心等待
+- **批量处理**：系统支持批量处理，但同时处理多个大文件可能会影响性能
+- **OCR模式**：OCR模式比标准文本提取模式处理速度慢，但识别效果更好
+
+## 安全注意事项
+
+- **数据安全**：所有文件处理均在本地完成，不会上传到任何外部服务器
+- **临时文件**：上传的文件会在处理完成后自动删除
+- **结果文件**：结果文件存储在本地，建议定期清理
+
+## 版本历史
+
+- **v1.0.0**：初始版本，支持PDF和图片识别，多种提取引擎，结果导出为DOCX格式
+
+## 联系方式
+
+如有问题或建议，请联系项目维护人员。
+
+---
+
+**墨析图文识别工具** - 为国产信创系统打造的高效图文识别解决方案
